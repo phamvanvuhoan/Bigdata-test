@@ -375,7 +375,7 @@ kubectl delete job hdfs-namenode-formatter -n hdfs 2>/dev/null || true
 
 kubectl apply -f hdfs-setup/namenode-setup/format.yaml -n hdfs
 
-if wait_for_job "hdfs" "hdfs-namenode-formatter" 180; then
+if wait_for_job "hdfs" "hdfs-namenode-formatter" 600; then
     print_success "NameNode formatted successfully"
     kubectl delete job hdfs-namenode-formatter -n hdfs
     
@@ -405,7 +405,7 @@ print_header "STEP 9: HDFS DATANODE DEPLOYMENT"
 print_info "Deploying HDFS DataNode..."
 kubectl apply -f hdfs-setup/datanode-setup/node0-setup/deploy.yaml -n hdfs
 
-if wait_for_pods "hdfs" "app=hdfs-datanode" 180; then
+if wait_for_pods "hdfs" "app=hdfs-datanode" 600; then
     print_success "DataNode is ready"
 else
     print_error "DataNode failed to start"
@@ -426,7 +426,7 @@ print_header "STEP 10: YARN RESOURCEMANAGER DEPLOYMENT"
 print_info "Deploying YARN ResourceManager..."
 kubectl apply -f hdfs-setup/yarn-setup/resource-manager-deploy.yaml -n hdfs
 
-if wait_for_pods "hdfs" "app=hdfs-resourcemanager" 180; then
+if wait_for_pods "hdfs" "app=hdfs-resourcemanager" 600; then
     print_success "ResourceManager is ready"
 else
     print_error "ResourceManager failed to start"
@@ -442,7 +442,7 @@ print_header "STEP 11: YARN NODEMANAGER DEPLOYMENT"
 print_info "Deploying YARN NodeManager..."
 kubectl apply -f hdfs-setup/yarn-setup/node-manager-deploy.yaml -n hdfs
 
-if wait_for_pods "hdfs" "app=hdfs-nodemanager" 180; then
+if wait_for_pods "hdfs" "app=hdfs-nodemanager" 600; then
     print_success "NodeManager is ready"
 else
     print_error "NodeManager failed to start"
@@ -463,7 +463,7 @@ print_header "STEP 12: MONGODB DEPLOYMENT"
 print_info "Deploying MongoDB..."
 kubectl apply -f mongodb-setup/deploy.yaml -n mongodb
 
-if wait_for_pods "mongodb" "app=mongodb" 180; then
+if wait_for_pods "mongodb" "app=mongodb" 600; then
     print_success "MongoDB is ready"
     
     # Test MongoDB connection
@@ -507,7 +507,7 @@ print_header "STEP 14: SCHEMA REGISTRY DEPLOYMENT"
 print_info "Deploying Schema Registry..."
 kubectl apply -f kafka-setup/extension.yaml -n kafka
 
-if wait_for_pods "kafka" "app=schema-registry" 180; then
+if wait_for_pods "kafka" "app=schema-registry" 600; then
     print_success "Schema Registry is ready"
 else
     print_error "Schema Registry failed to start"
